@@ -31,6 +31,10 @@
                 window.location.replace(asset.browser_download_url);
 
                 setTimeout(() => {
+                    status.textContent = "Closing in 1 second...";
+                }, 4000);
+
+                setTimeout(() => {
                     window.close();
                 }, 5000);
             } catch (error) {
