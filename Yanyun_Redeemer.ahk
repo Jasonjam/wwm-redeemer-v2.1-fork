@@ -22,8 +22,8 @@ CoordMode "Pixel", "Client"
 ; A single shared object owns calibration and execution state.
 app := {points: Map(), hwnd: 0, width: 0, height: 0, busy: false, stop: false, exe: "", class: "", title: ""}
 configPath := A_ScriptDir "\config.ini"
-A_IconTip := "燕雲兌換助手 v2.1.1｜" ProcessExist()
-ui := Gui(, "燕雲兌換助手 v2.1.1｜程式 " ProcessExist())
+A_IconTip := "燕雲兌換助手 v2.1.2｜" ProcessExist()
+ui := Gui(, "燕雲兌換助手 v2.1.2｜程式 " ProcessExist())
 ui.SetFont("s10", "Microsoft JhengHei")
 ui.AddText("xm w350 r2", "兌換碼清單`n（每行一組，從最上面開始；取出後會立即刪除）")
 aot := ui.AddCheckbox("xm+370 yp w50", "TOP")
@@ -43,8 +43,8 @@ positionText := ui.AddText("xm w420 r5")
 statusText := ui.AddText("w420 r3", "請貼上清單，再切到遊戲校準三個位置。")
 ui.AddText("w420", "Ctrl+Alt+1：兌換箭頭　Ctrl+Alt+2：輸入兌換碼空格`nCtrl+Alt+3：確認按鈕　Ctrl+Alt+0：停止工作`nCtrl+Alt+6：顯示助手；請用上排數字鍵。`n開始前請將遊戲留在有兌換箭頭的設定頁。按開始後自動切回遊戲。`n執行中切換到其他視窗會停止；請先單組試跑。")
 ui.OnEvent("Close", ClosePanel)
-A_TrayMenu.Add("顯示兌換助手 v2.1.1", (*) => ShowPanel())
-A_TrayMenu.Default := "顯示兌換助手 v2.1.1"
+A_TrayMenu.Add("顯示兌換助手 v2.1.2", (*) => ShowPanel())
+A_TrayMenu.Default := "顯示兌換助手 v2.1.2"
 LoadConfig()
 UpdatePositions()
 ui.Show()
@@ -121,7 +121,7 @@ SavePoint(key) {
         SaveConfig()
         UpdatePositions()
         statusText.Text := "校準已記錄。程式編號：" ProcessExist()
-        ToolTip("v2.1.1 程式 " ProcessExist() "：已設定 " key "（" x ", " y "）")
+        ToolTip("v2.1.2 程式 " ProcessExist() "：已設定 " key "（" x ", " y "）")
         SoundBeep 1200, 100
         SetTimer(() => ToolTip(), -2000)
     } catch as err {

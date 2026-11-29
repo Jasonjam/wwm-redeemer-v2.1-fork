@@ -1,8 +1,8 @@
-# 燕雲兌換助手 v2.1.1
+# 燕雲兌換助手 v2.1.2
 
 ## 下載與使用
 
-1. [下載專案 ZIP](https://github.com/Jasonjam/wwm-redeemer-v2.1.1/releases/latest/download/wwm-redeemer-v2.1.zip) 並解壓縮。
+1. [下載專案 ZIP](https://github.com/Jasonjam/wwm-redeemer-v2.1.1/releases/latest/download/wwm-redeemer-v2.1.1.zip) 並解壓縮。
 2. 開啟解壓縮後的資料夾，執行 `build.bat`。
 3. 編譯完成後，執行 `Yanyun_Redeemer.exe`。
 
