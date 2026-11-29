@@ -6,7 +6,6 @@
     <title>燕雲兌換助手 v2.1-fork - 下載頁面</title>
     <style>
         body { font-family: system-ui, sans-serif; text-align: center; margin: 80px 16px; }
-        #seconds { font-size: 48px; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -14,8 +13,7 @@
     <h2>下載頁面</h2>
     <p id="status">正在取得最新版本...</p>
     <div id="countdown" hidden>
-        <div id="seconds">10</div>
-        <p id="notice">此頁面將於 10 秒後自動關閉。</p>
+        <p id="notice">此頁面將於 15 秒後自動關閉。</p>
     </div>
     <p>若未自動下載, 請點擊手動下載。</p>
     <a href="https://github.com/Jasonjam/wwm-redeemer-v2.1-fork/releases/latest">手動下載</a>
@@ -42,14 +40,12 @@
                 window.location.replace(asset.browser_download_url);
 
                 const countdown = document.getElementById("countdown");
-                const seconds = document.getElementById("seconds");
                 const notice = document.getElementById("notice");
-                const deadline = Date.now() + 10000;
+                const deadline = Date.now() + 15000;
                 countdown.hidden = false;
 
                 const timer = setInterval(() => {
                     const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-                    seconds.textContent = remaining;
                     notice.textContent = `此頁面將於 ${remaining} 秒後自動關閉。`;
 
                     if (remaining === 0) {
