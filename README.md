@@ -1,20 +1,25 @@
-# 燕雲兌換助手 v2.2
+# 燕雲兌換助手 v2.1.1
 
-## 原作者
+## 下載與使用
+
+1. [下載專案 ZIP](https://github.com/Jasonjam/wwm-redeemer2.1.1/archive/refs/heads/main.zip) 並解壓縮。
+2. 開啟解壓縮後的資料夾，執行 `build.bat`。
+3. 編譯完成後，執行 `Yanyun_Redeemer.exe`。
+
+## 額外說明
+
+### 原作者
 
 - Threads：[@whiteskycat20210228](https://www.threads.com/@whiteskycat20210228/post/DgCPJJKDzCt?xmt=AQG04ToilKbMom3SAlhueP4cROBHmRwPn7-i0P9-7YQn-lZ6)
 
-本版本基於原作者的燕雲兌換碼助手 v2.1 進行二次修改。
+這是基於原作者 [燕雲兌換碼助手 v2.1] 的二次修改。
 
-原作者使用說明保留於 [Usage guide v2.1 - CHT.txt](Usage%20guide%20v2.1%20-%20CHT.txt)。
-
-## v2.2 修改內容
+## v2.1.1 修改內容
 
 - 啟動時自動要求管理員權限。
-- 新增 TOP 視窗置頂功能，勾選時執行兌換不隱藏主視窗。
-- 新增 INI 座標儲存及自動載入功能。
-- 改善遊戲視窗重新綁定，依執行檔名稱、視窗尺寸及標題尋找遊戲視窗。
-- 新增兌換確認後的像素比對，若視窗仍存在則嘗試按 ESC 關閉。
-- 新增取得兌換碼頁面，提供 [codes.yar.gg](https://codes.yar.gg/) 網站入口及操作說明。
-- 調整主視窗尺寸、按鈕排列及狀態訊息顯示。
-- 新增 build.bat 及 EXE 編譯配置。
+- 新增 TOP 視窗置頂功能。
+- 改由 INI 儲存座標，往後開啟無需再重新定位。
+- 調整"已兌換序號"後的動作。
+- 新增取得兌換碼頁面，[codes.yar.gg](https://codes.yar.gg/) 網站。
+- 調整視窗尺寸、按鈕排列。
+- 新增 build.bat 及 EXE 編譯配置 (免裝AHK)。

@@ -1,2 +1,4 @@
 config.ini
 *.exe
+!tools/AutoHotkey/AutoHotkeyU64.exe
+!tools/AutoHotkey/AutoHotkey64.exe
