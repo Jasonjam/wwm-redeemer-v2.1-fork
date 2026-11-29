@@ -1,0 +1,21 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v2.1.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package source
+        run: git archive --format=zip --prefix="wwm-Redeemer-${GITHUB_REF_NAME}/" --output=wwm-Redeemer.zip HEAD
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" wwm-Redeemer.zip --verify-tag --title "$GITHUB_REF_NAME" --generate-notes --latest
