@@ -29,6 +29,10 @@
                 }
                 status.textContent = `正在下載 ${asset.name}`;
                 window.location.replace(asset.browser_download_url);
+
+                setTimeout(() => {
+                    window.close();
+                }, 5000);
             } catch (error) {
                 status.textContent = "無法自動下載, 請點擊手動下載。";
             }
