@@ -3,10 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>下載燕雲兌換助手</title>
+    <title>燕雲兌換助手 v2.1-fork - 下載頁面</title>
+    <style>
+        body { font-family: system-ui, sans-serif; text-align: center; margin: 80px 16px; }
+        #seconds { font-size: 48px; font-weight: bold; }
+    </style>
 </head>
 <body>
+    <h1>燕雲兌換助手 v2.1-fork</h1>
+    <h2>下載頁面</h2>
     <p id="status">正在取得最新版本...</p>
+    <div id="countdown" hidden>
+        <div id="seconds">10</div>
+        <p id="notice">此頁面將於 10 秒後自動關閉。</p>
+    </div>
+    <p>若未自動下載, 請點擊手動下載。</p>
     <a href="https://github.com/Jasonjam/wwm-redeemer-v2.1-fork/releases/latest">手動下載</a>
     <script>
         const repo = "Jasonjam/wwm-redeemer-v2.1-fork";
@@ -27,16 +38,26 @@
                 if (!asset) {
                     throw new Error("找不到 ZIP");
                 }
-                status.textContent = `正在下載 ${asset.name}`;
+                status.textContent = `已發出下載請求: ${asset.name}`;
                 window.location.replace(asset.browser_download_url);
 
-                setTimeout(() => {
-                    status.textContent = "Closing in 1 second...";
-                }, 4000);
+                const countdown = document.getElementById("countdown");
+                const seconds = document.getElementById("seconds");
+                const notice = document.getElementById("notice");
+                const deadline = Date.now() + 10000;
+                countdown.hidden = false;
 
-                setTimeout(() => {
-                    window.close();
-                }, 5000);
+                const timer = setInterval(() => {
+                    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+                    seconds.textContent = remaining;
+                    notice.textContent = `此頁面將於 ${remaining} 秒後自動關閉。`;
+
+                    if (remaining === 0) {
+                        clearInterval(timer);
+                        notice.textContent = "若頁面未自動關閉, 請手動關閉。";
+                        window.close();
+                    }
+                }, 100);
             } catch (error) {
                 status.textContent = "無法自動下載, 請點擊手動下載。";
             }
