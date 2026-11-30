@@ -6,6 +6,10 @@
 2. 開啟解壓縮後的資料夾，執行 `build.bat`。
 3. 編譯完成後，執行 `Yanyun_Redeemer.exe`。
 
+## 座標定位說明
+
+![座標定位示意圖](assets/coord-guide.jpg)
+
 ## 額外說明
 
 ### 原作者
