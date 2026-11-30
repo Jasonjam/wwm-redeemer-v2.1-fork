@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - 'v2.1.*'
+      - 'v[0-9]+.[0-9]+'
 
 permissions:
   contents: write
@@ -14,8 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Package source
-        run: git archive --format=zip --prefix="wwm-redeemer-${GITHUB_REF_NAME}/" --output="wwm-redeemer-v2.1.1.zip" HEAD
+        run: git archive --format=zip --output="wwm-redeemer-v2.1-fork-${GITHUB_REF_NAME}.zip" HEAD
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "wwm-redeemer-v2.1.1.zip" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes --latest
+        run: gh release create "$GITHUB_REF_NAME" "wwm-redeemer-v2.1-fork-${GITHUB_REF_NAME}.zip" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes --latest
