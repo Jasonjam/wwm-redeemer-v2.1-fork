@@ -7,6 +7,7 @@ set "OUT=%CD%\Yanyun_Redeemer.exe"
 set "ENGINE=%CD%\tools\AutoHotkey\AutoHotkeyU64.exe"
 set "COMPILER=%CD%\tools\AutoHotkey\Compiler\Ahk2Exe.ahk"
 set "BASE=%CD%\tools\AutoHotkey\AutoHotkey64.exe"
+set "ICON=%CD%\assets\icon.ico"
 
 echo ========================================
 echo     燕雲兌換助手 編譯器
@@ -14,7 +15,7 @@ echo     Yanyun Redeemer Compiler
 echo ========================================
 echo.
 echo 編譯中... Compiling...
-"%ENGINE%" "%COMPILER%" /in "%SOURCE%" /out "%OUT%" /base "%BASE%"
+"%ENGINE%" "%COMPILER%" /in "%SOURCE%" /out "%OUT%" /base "%BASE%" /icon "%ICON%"
 if errorlevel 1 (
     echo.
     echo [ERROR] 編譯失敗. Build failed.
