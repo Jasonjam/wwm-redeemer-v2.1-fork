@@ -209,7 +209,7 @@ UpdatePositions() {
     global app, positionText, positionRows
     for key, ctrl in positionRows {
         if key = "mailRegion" {
-            ctrl.Text := "未擷取 (templates/)"
+            ctrl.Text := "未擷取"
             if MailTemplateReady()
                 ctrl.Text := "已擷取 (templates/)"
             continue
@@ -257,6 +257,7 @@ SavePoint(key) {
         SaveConfig()
         UpdatePositions()
         if key = "mailClick" {
+            CaptureDefaultMailTemplate()
             PreviewMailRegion()
             SoundBeep 1200, 100
             return

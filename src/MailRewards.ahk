@@ -3,8 +3,8 @@
 DefaultMailRegion(x, y) {
     global app
     scale := app.height / 1440
-    return [Max(0, x - Round(35 * scale)), Max(0, y - Round(30 * scale)),
-        Min(app.width - 1, x + Round(280 * scale)), Min(app.height - 1, y + Round(30 * scale))]
+    return [Max(0, x - Round(25 * scale)), Max(0, y - Round(25 * scale)),
+        Min(app.width - 1, x + Round(236 * scale)), Min(app.height - 1, y + Round(22 * scale))]
 }
 
 ValidMailRegion(region) {
@@ -110,8 +110,64 @@ PreviewMailRegion() {
     SetTimer(HideMailPreview, -3000)
 }
 
-SelectMailRegion() {
+CaptureDefaultMailTemplate() {
+    global app, configPath
+    app.selecting := true
+    app.stop := false
+    try {
+        ToolTip()
+        HideMailPreview()
+        ; 重設定位後不再沿用先前的樣板.
+        IniWrite("", configPath, "MailTemplate", "Binding")
+        WaitGame(100)
+        WinGetClientPos(&gx, &gy, &gw, &gh, "ahk_id " app.hwnd)
+        CaptureMailTemplate(app.mailRegion, gx, gy, gw, gh)
+    } finally {
+        app.selecting := false
+        UpdatePositions()
+    }
+}
+
+CaptureMailTemplate(region, gx, gy, gw, gh) {
     global app, configPath, templateDir, mailTemplatePath
+    if !ValidMailRegion(region)
+        throw Error("辨識範圍無效，請重新定位。")
+    regionW := region[3] - region[1] + 1
+    regionH := region[4] - region[2] + 1
+    if regionW < 20 || regionH < 8 || regionW > gw * 0.32 || regionH > gh * 0.08
+        throw Error("請只框選完整信件標題，不要框選整封信件或其他區域。")
+    CheckGame()
+    WinGetClientPos(&cx, &cy, &cw, &ch, "ahk_id " app.hwnd)
+    if cx != gx || cy != gy || cw != gw || ch != gh
+        throw Error("遊戲視窗位置或尺寸已改變，請重新選取。")
+    CheckMailPanel(region)
+    DirCreate(templateDir)
+    capturePath := templateDir "\mail-title.capture.png"
+    try {
+        if FileExist(capturePath)
+            FileDelete(capturePath)
+        CaptureScreenPng(gx + region[1], gy + region[2], regionW, regionH, capturePath)
+        size := ReadPngSize(capturePath)
+        if size.Length != 2 || size[1] != regionW || size[2] != regionH
+            throw Error("擷取圖片尺寸不符，未儲存樣板。")
+        CheckGame()
+        WinGetClientPos(&cx, &cy, &cw, &ch, "ahk_id " app.hwnd)
+        if cx != gx || cy != gy || cw != gw || ch != gh
+            throw Error("遊戲視窗位置或尺寸已改變，請重新選取。")
+        ; 先清除舊綁定, 確保任何寫入失敗都不會使用錯誤的樣板.
+        IniWrite("", configPath, "MailTemplate", "Binding")
+        FileMove(capturePath, mailTemplatePath, 1)
+        app.mailRegion := region
+        SaveConfig()
+        IniWrite(MailTemplateBinding(region), configPath, "MailTemplate", "Binding")
+    } finally {
+        if FileExist(capturePath)
+            try FileDelete(capturePath)
+    }
+}
+
+SelectMailRegion() {
+    global app
     if app.busy || app.selecting
         return
     if !app.points.Has("mailClick") || !WinActive("ahk_id " app.hwnd) {
@@ -124,7 +180,6 @@ SelectMailRegion() {
     overlay := 0
     selected := []
     errorMessage := ""
-    capturePath := templateDir "\mail-title.capture.png"
     HideMailPreview()
     CoordMode "Mouse", "Screen"
     CoordMode "ToolTip", "Screen"
@@ -185,24 +240,7 @@ SelectMailRegion() {
         if !WinWaitActive("ahk_id " app.hwnd,, 2)
             throw Error("無法切回遊戲，未擷取樣板。")
         WaitGame(100)
-        WinGetClientPos(&cx, &cy, &cw, &ch, "ahk_id " app.hwnd)
-        if cx != gx || cy != gy || cw != gw || ch != gh
-            throw Error("遊戲視窗位置或尺寸已改變，請重新選取。")
-        CheckMailPanel(selected)
-        DirCreate(templateDir)
-        if FileExist(capturePath)
-            FileDelete(capturePath)
-        CaptureScreenPng(gx + selected[1], gy + selected[2], regionW, regionH, capturePath)
-        size := ReadPngSize(capturePath)
-        if size.Length != 2 || size[1] != regionW || size[2] != regionH
-            throw Error("擷取圖片尺寸不符，未儲存樣板。")
-        CheckGame()
-        ; 先清除舊綁定, 確保任何寫入失敗都不會使用錯誤的樣板.
-        IniWrite("", configPath, "MailTemplate", "Binding")
-        FileMove(capturePath, mailTemplatePath, 1)
-        app.mailRegion := selected
-        SaveConfig()
-        IniWrite(MailTemplateBinding(selected), configPath, "MailTemplate", "Binding")
+        CaptureMailTemplate(selected, gx, gy, gw, gh)
         UpdatePositions()
         SoundBeep 1200, 100
         ToolTip("已擷取 (templates/)", gx + Round(gw * 0.55), gy + 20)
@@ -214,8 +252,6 @@ SelectMailRegion() {
         if selected.Length != 4
             ToolTip()
         HideMailPreview()
-        if FileExist(capturePath)
-            try FileDelete(capturePath)
         restoreFocus := IsObject(overlay) && WinActive("ahk_id " overlay.Hwnd)
         if IsObject(overlay)
             overlay.Destroy()
